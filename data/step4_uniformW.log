@@ -1,0 +1,4 @@
+N=4 sigma=2.0 omega=[0,W] W=11.81: final F=0.961, rounds to F>=0.5: 550, 28s
+N=6 sigma=2.0 omega=[0,W] W=18.26: final F=0.839, rounds to F>=0.5: 1395, 122s
+N=8 sigma=2.0 omega=[0,W] W=24.70: final F=0.541, rounds to F>=0.5: 3110, 571s
+N=10 sigma=2.0 omega=[0,W] W=31.14: final F=0.251, rounds to F>=0.5: None, 2988s

@@ -8,3 +8,7 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.out
 report/*.toc
+
+# reports are kept locally, not in the repo
+report/*.pdf
+report/*.tex
