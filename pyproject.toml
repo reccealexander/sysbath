@@ -1,0 +1,10 @@
+[project]
+name = "sysbath"
+version = "0.1.0"
+description = "Numerics for the single-ancilla system-bath protocol (Ding, Zhan, Preskill & Lin, arXiv:2508.05703)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

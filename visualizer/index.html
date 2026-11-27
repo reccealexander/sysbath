@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum refrigerator: how one reset qubit thermalizes a system</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #e9eef1;          /* cold lab gray */
+    --surface: #fcfcfb;       /* chart surface */
+    --ink: #1f2429;
+    --ink-2: #5b6168;
+    --ink-3: #8b9097;
+    --rule: #d5dbe0;
+    --plate: #a87a2a;         /* gilded copper, like dilution-fridge plates */
+    --plate-soft: #e9d9b8;
+    --s1: #2a78d6;            /* copies (simulation) */
+    --s2: #eb6834;            /* predicted fixed point */
+    --s3: #1baf7a;            /* Gibbs state */
+    --warn: #8a5a00;
+    --focus: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #101315;
+      --surface: #1a1a19;
+      --ink: #eceae6;
+      --ink-2: #b4b5b0;
+      --ink-3: #85867f;
+      --rule: #34363a;
+      --plate: #d4a54e;
+      --plate-soft: #4a3c22;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --warn: #e2b04a;
+      --focus: #3987e5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 40px; }
+
+  header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 18px; }
+  h1 {
+    font: 600 34px/1.1 "Iowan Old Style", "Palatino", Georgia, serif;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .lede {
+    font: 17px/1.55 "Iowan Old Style", "Palatino", Georgia, serif;
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  /* controls: one row above the charts */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .ctl { display: grid; gap: 4px; min-width: 150px; }
+  .ctl > span { font-size: 13px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 10px; }
+  .ctl output { color: var(--ink); font-weight: 600; }
+  .ctl.inline { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--ink-2); }
+  select, input[type=range] { accent-color: var(--plate); }
+  select {
+    font: inherit; font-size: 14px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px;
+  }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+  .seg label { padding: 5px 10px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { color: var(--ink); font-weight: 600; }
+  .seg label:has(input:checked) { background: var(--plate-soft); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .buttons { display: flex; gap: 8px; margin-left: auto; }
+  button {
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    border-radius: 7px; padding: 7px 16px; border: 1px solid var(--plate);
+    background: var(--plate); color: #fff;
+  }
+  button.secondary { background: transparent; color: var(--ink); border-color: var(--rule); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* stage */
+  .stage {
+    display: grid; gap: 16px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas: "levels filter" "levels pulse" "relax relax";
+  }
+  .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px 12px; min-width: 0; }
+  .panel h2 { font: 600 16px/1.3 "Avenir Next", Avenir, system-ui, sans-serif; margin: 0 0 2px; }
+  .panel p.note {
+    font: 14px/1.5 "Iowan Old Style", Palatino, Georgia, serif; color: var(--ink-2);
+    margin: 4px 0 0; max-width: 72ch;
+  }
+  .levels { grid-area: levels; }
+  .levels .note { margin-top: 6px; }
+  .filter { grid-area: filter; }
+  .pulse { grid-area: pulse; }
+  .relax { grid-area: relax; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--ink-2); font-size: 12px; font-family: "Avenir Next", Avenir, system-ui, sans-serif; }
+  svg .strong { fill: var(--ink); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 6px 0 2px; }
+  .legend i { display: inline-block; width: 14px; height: 6px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .legend i.line { height: 2px; }
+  .legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  .readouts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 8px 0 4px; }
+  .readout span { display: block; font-size: 13px; color: var(--ink-2); }
+  .readout b { font-size: 22px; font-weight: 600; }
+  .warn { color: var(--warn); font-size: 13px; min-height: 1.4em; margin: 2px 0 0; }
+
+  details { margin-top: 10px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--ink-2); }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { padding: 4px 14px 4px 0; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--rule); }
+
+  .tip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45;
+    box-shadow: 0 4px 14px rgba(20, 30, 40, 0.14); max-width: 280px;
+  }
+  .tip .k { color: var(--ink-2); }
+
+  footer { margin-top: 18px; font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "levels" "filter" "pulse" "relax"; }
+    .buttons { margin-left: 0; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Quantum refrigerator</h1>
+    <p class="lede">
+      A single ancilla qubit is coupled to a system for one smooth pulse, then thrown away and replaced.
+      Repeat this enough times and the system settles into its thermal (Gibbs) state.
+      Below, 3,000 copies of the experiment run side by side so you can watch it happen.
+    </p>
+  </header>
+
+  <form class="controls" id="controls" onsubmit="return false">
+    <label class="ctl">
+      <span>System</span>
+      <select id="preset">
+        <option value="qubit">Qubit (one gap)</option>
+        <option value="ladder3">Three levels</option>
+        <option value="uneven">Five levels, uneven gaps</option>
+        <option value="random">Six levels, scattered</option>
+      </select>
+    </label>
+    <label class="ctl">
+      <span>Temperature β <output id="betaOut"></output></span>
+      <input id="beta" type="range" min="0.2" max="5" step="0.1" value="1">
+    </label>
+    <label class="ctl inline"><input id="zeroT" type="checkbox"> Zero temperature (β = ∞)</label>
+    <label class="ctl">
+      <span>Pulse width σ <output id="sigmaOut"></output></span>
+      <input id="sigma" type="range" min="0.5" max="8" step="0.25" value="3">
+    </label>
+    <label class="ctl">
+      <span>Coupling α <output id="alphaOut"></output></span>
+      <input id="alpha" type="range" min="0.02" max="0.2" step="0.005" value="0.06">
+    </label>
+    <div class="ctl">
+      <span>Bath frequency ω</span>
+      <div class="seg" role="radiogroup" aria-label="Bath frequency mode">
+        <label><input type="radio" name="mode" value="uniform" checked><span>Random each round</span></label>
+        <label><input type="radio" name="mode" value="fixed"><span>Fixed</span></label>
+      </div>
+    </div>
+    <label class="ctl" id="omegaCtl">
+      <span><span id="omegaLabel">Range 0 to ω<sub>max</sub></span> <output id="omegaOut"></output></span>
+      <input id="omega" type="range" min="0.2" max="3" step="0.05" value="2">
+    </label>
+    <label class="ctl">
+      <span>Speed <output id="speedOut"></output></span>
+      <input id="speed" type="range" min="0" max="100" step="1" value="25">
+    </label>
+    <div class="buttons">
+      <button type="button" id="run">Run</button>
+      <button type="button" id="restart" class="secondary">Restart copies</button>
+    </div>
+  </form>
+
+  <main class="stage">
+    <section class="panel levels" aria-labelledby="hLevels">
+      <h2 id="hLevels">Where the copies are</h2>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--s1)"></i>Copies right now</span>
+        <span><i style="background:var(--s2)"></i>Predicted fixed point</span>
+        <span><i style="background:var(--s3)"></i>Gibbs state (target)</span>
+      </div>
+      <svg id="levelsSvg" viewBox="0 0 560 410" role="img" aria-label="Energy levels with the population of copies in each level"></svg>
+      <p class="note" id="levelsNote">
+        Gold lines are the system's energy levels. The dot is copy #1 and the box on the left is its ancilla.
+        When copy #1 drops a level, the ancilla absorbs that energy and is then reset.
+      </p>
+      <details>
+        <summary>Show the numbers as a table</summary>
+        <table id="levelsTable"></table>
+      </details>
+    </section>
+
+    <section class="panel filter" aria-labelledby="hFilter">
+      <h2 id="hFilter">This round's energy filter</h2>
+      <svg id="filterSvg" viewBox="0 0 560 230" role="img" aria-label="Gaussian energy window at the current bath frequency, with the system's energy gaps"></svg>
+      <p class="note">
+        The pulse only drives transitions whose energy gap is within about 1/σ of ω.
+        Stems are the system's gaps, drawn taller the more strongly this round's pulse drives them.
+      </p>
+    </section>
+
+    <section class="panel pulse" aria-labelledby="hPulse">
+      <h2 id="hPulse">The coupling pulse</h2>
+      <svg id="pulseSvg" viewBox="0 0 560 140" role="img" aria-label="Gaussian coupling envelope over time"></svg>
+      <p class="note" id="pulseNote"></p>
+    </section>
+
+    <section class="panel relax" aria-labelledby="hRelax">
+      <h2 id="hRelax">Distance from the Gibbs state, round by round</h2>
+      <div class="readouts">
+        <div class="readout"><span>Mixing rate per round</span><b id="rGap">–</b></div>
+        <div class="readout"><span>Rounds to settle (within 1%)</span><b id="rSettle">–</b></div>
+        <div class="readout"><span>Fixed point vs Gibbs state</span><b id="rErr">–</b></div>
+        <div class="readout"><span>Rounds run</span><b id="rRounds">0</b></div>
+        <div class="readout"><span>Cooling / heating jumps</span><b id="rJumps">0 / 0</b></div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="line" style="background:var(--s2)"></i>Predicted</span>
+        <span><i class="dot" style="background:var(--s1)"></i>Copies (simulation)</span>
+        <span><i class="line" style="background:var(--ink-3)"></i>Fixed-point error</span>
+      </div>
+      <svg id="relaxSvg" viewBox="0 0 1100 250" role="img" aria-label="Trace distance between the copies and the Gibbs state versus round"></svg>
+      <p class="warn" id="warn" role="status"></p>
+      <p class="note">
+        All copies start in the top level. The predicted curve can't drop below the fixed-point error:
+        with a short pulse (small σ) the protocol settles near, not at, the Gibbs state.
+        With 3,000 copies, sampling noise keeps the dots above roughly 0.01.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Transition rates come from second-order perturbation theory (Fermi's golden rule). For a single qubit they agree with the
+      exact simulator in <code>sysbath/</code> to about 0.1%. Multi-level systems assume every pair of levels is coupled equally,
+      and track populations only.</p>
+    <p>Protocol: Ding, Zhan, Preskill &amp; Lin, "Simple and efficient end-to-end quantum thermal and ground state preparation", Nature Physics (2026), arXiv:2508.05703.</p>
+  </footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="physics.js"></script>
+<script>
+"use strict";
+const NCOPIES = 3000;
+const PRESETS = {
+  qubit: [0, 1],
+  ladder3: [0, 0.6, 1.5],
+  uneven: [0, 0.35, 0.9, 1.0, 1.7],
+  random: [0, 0.22, 0.71, 0.93, 1.38, 1.9],
+};
+const SVGNS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmt = (x, d = 3) => (x === 0 ? "0" : Math.abs(x) < 1e-3 ? x.toExponential(1) : x.toFixed(d));
+const fmtInt = (x) => (Number.isFinite(x) ? Math.round(x).toLocaleString("en-US") : "never");
+
+/* ---------------- state ---------------- */
+const S = {
+  E: PRESETS.qubit, beta: 1, sigma: 3, alpha: 0.06, mode: "uniform", omegaMax: 2, omegaFixed: 1.2,
+  speed: 25, running: false,
+};
+let A = null;        // analysis: rates, fixed point, gap...
+let curve = null;    // predicted relaxation
+let nMax = 1000;
+const ens = { pos: new Int8Array(NCOPIES), round: 0, cool: 0, heat: 0, pts: [], w: 1, a: 0, jump: null };
+
+function cfg() {
+  return { mode: S.mode, omega: S.omegaFixed, omegaMax: S.omegaMax, alpha: S.alpha, sigma: S.sigma,
+           beta: $("zeroT").checked ? Infinity : S.beta };
+}
+function roundsPerFrame() { return Math.max(1, Math.round(Math.pow(10, (S.speed / 100) * 2.4))); }
+
+/* ---------------- controls ---------------- */
+function readControls() {
+  S.E = PRESETS[$("preset").value];
+  S.beta = +$("beta").value;
+  S.sigma = +$("sigma").value;
+  S.alpha = +$("alpha").value;
+  S.mode = document.querySelector("input[name=mode]:checked").value;
+  if (S.mode === "fixed") S.omegaFixed = +$("omega").value; else S.omegaMax = +$("omega").value;
+  S.speed = +$("speed").value;
+  $("betaOut").textContent = $("zeroT").checked ? "∞" : S.beta.toFixed(1);
+  $("beta").disabled = $("zeroT").checked;
+  $("sigmaOut").textContent = S.sigma.toFixed(2);
+  $("alphaOut").textContent = S.alpha.toFixed(3);
+  $("omegaOut").textContent = (S.mode === "fixed" ? S.omegaFixed : S.omegaMax).toFixed(2);
+  $("speedOut").textContent = `${roundsPerFrame().toLocaleString("en-US")} rounds/frame`;
+}
+function syncOmegaSlider() {
+  const fixed = S.mode === "fixed";
+  $("omegaLabel").firstChild.textContent = fixed ? "Fixed ω" : "Range 0 to ω";
+  $("omegaLabel").querySelector("sub").style.display = fixed ? "none" : "";
+  $("omega").min = fixed ? "0.05" : "0.2";
+  $("omega").value = fixed ? S.omegaFixed : S.omegaMax;
+}
+
+let pending = false;
+function onSettingsChange() {
+  readControls();
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; recompute(); });
+}
+for (const id of ["preset", "beta", "zeroT", "sigma", "alpha", "omega"]) $(id).addEventListener("input", onSettingsChange);
+for (const r of document.querySelectorAll("input[name=mode]"))
+  r.addEventListener("change", () => { S.mode = r.value; syncOmegaSlider(); onSettingsChange(); });
+$("speed").addEventListener("input", readControls);
+$("run").addEventListener("click", () => {
+  S.running = !S.running;
+  $("run").textContent = S.running ? "Pause" : "Run";
+  if (S.running) requestAnimationFrame(frame);
+});
+$("restart").addEventListener("click", () => { resetEnsemble(); drawDynamic(); });
+
+/* ---------------- physics glue ---------------- */
+function recompute() {
+  const c = cfg();
+  A = Physics.analyze(S.E, c);
+  const settle = Physics.roundsToSettle(S.E, A.P, A.pi, 0.01, 200000);
+  const settleDeep = Physics.roundsToSettle(S.E, A.P, A.pi, 1e-3, 400000);
+  nMax = Math.min(400000, Math.max(200, Math.ceil((Number.isFinite(settleDeep) ? settleDeep : 400000) * 1.15)));
+  curve = Physics.relaxationCurve(S.E, A.P, A.target, nMax, 400);
+  $("rGap").textContent = fmt(A.gap, 4);
+  $("rSettle").textContent = Number.isFinite(settle) ? fmtInt(settle) : "over 200,000";
+  $("rErr").textContent = fmt(A.fixedPointError, 4);
+
+  // weak-coupling sanity: largest total jump probability in any single round
+  const pmax = maxJumpProb(c);
+  $("warn").textContent = pmax > 0.2
+    ? `Coupling is strong for this σ (up to ${(Math.min(pmax, 1) * 100).toFixed(0)}% jump chance per round). The golden-rule picture is only approximate here; lower α or σ.`
+    : "";
+  resetEnsemble();
+  drawStatic();
+  drawDynamic();
+}
+
+function maxJumpProb(c) {
+  const E = S.E, ws = c.mode === "fixed" ? [c.omega] : Array.from({ length: 300 }, (_, k) => ((k + 0.5) * c.omegaMax) / 300);
+  let best = 0;
+  for (const w of ws)
+    for (const a of [0, 1])
+      for (let i = 0; i < E.length; i++) {
+        let tot = 0;
+        for (let j = 0; j < E.length; j++) if (j !== i) tot += Physics.K(a ? w - (E[j] - E[i]) : w + (E[j] - E[i]), c.alpha, c.sigma);
+        best = Math.max(best, tot);
+      }
+  return best;
+}
+
+function resetEnsemble() {
+  const top = S.E.indexOf(Math.max(...S.E));
+  ens.pos.fill(top);
+  ens.round = 0; ens.cool = 0; ens.heat = 0; ens.jump = null;
+  ens.pts = [[0, Physics.tvDistance(histogram(), A.target)]];
+}
+
+function histogram() {
+  const n = S.E.length, h = new Float64Array(n);
+  for (let c = 0; c < NCOPIES; c++) h[ens.pos[c]]++;
+  for (let i = 0; i < n; i++) h[i] /= NCOPIES;
+  return h;
+}
+
+/* one round for every copy: draw w, draw the ancilla state, maybe jump */
+function runRounds(nr) {
+  const E = S.E, n = E.length, c = cfg();
+  const kc = c.alpha * c.alpha * 2 * Math.sqrt(2 * Math.PI) * c.sigma, s2 = 2 * c.sigma * c.sigma;
+  const probs = new Float64Array(n);
+  for (let r = 0; r < nr; r++) {
+    ens.round++;
+    for (let k = 0; k < NCOPIES; k++) {
+      const w = c.mode === "fixed" ? c.omega : Math.random() * c.omegaMax;
+      const a = Math.random() < Physics.p1(w, c.beta) ? 1 : 0;
+      const i = ens.pos[k];
+      let tot = 0;
+      for (let j = 0; j < n; j++) {
+        if (j === i) { probs[j] = 0; continue; }
+        const d = a === 0 ? w + (E[j] - E[i]) : w - (E[j] - E[i]);
+        probs[j] = kc * Math.exp(-s2 * d * d);
+        tot += probs[j];
+      }
+      let u = Math.random() * Math.max(1, tot);   // renormalise only if coupling is too strong
+      let to = -1;
+      for (let j = 0; j < n; j++) { u -= probs[j]; if (u < 0) { to = j; break; } }
+      if (k === 0) { ens.w = w; ens.a = a; }
+      if (to >= 0) {
+        ens.pos[k] = to;
+        if (E[to] < E[i]) ens.cool++; else ens.heat++;
+        if (k === 0) ens.jump = { from: i, to, round: ens.round, t: performance.now() };
+      }
+    }
+  }
+  if (ens.pts.length < 4000) ens.pts.push([ens.round, Physics.tvDistance(histogram(), A.target)]);
+}
+
+function frame() {
+  if (!S.running) return;
+  runRounds(roundsPerFrame());
+  drawDynamic();
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- drawing: levels ---------------- */
+const LV = { x0: 92, x1: 240, rowX: 318, barX: 388, barW: 160, top: 40, bottom: 372 };
+let levelEls = null;
+
+function eY(e) {
+  const lo = Math.min(...S.E), hi = Math.max(...S.E);
+  return LV.bottom - ((e - lo) / (hi - lo)) * (LV.bottom - LV.top);
+}
+function rowY(i, n) {
+  // rows ordered by energy, top = highest
+  const order = S.E.map((e, k) => k).sort((a, b) => S.E[b] - S.E[a]);
+  const idx = order.indexOf(i), h = (LV.bottom - LV.top) / n;
+  return LV.top + h * (idx + 0.5);
+}
+
+function drawLevelsStatic() {
+  const svg = $("levelsSvg");
+  svg.replaceChildren();
+  const n = S.E.length;
+  const rowH = (LV.bottom - LV.top) / n;
+  const barH = Math.min(9, (rowH - 14) / 3);
+  levelEls = { bars: [], walker: null, anc: null, arrow: null, xfer: null };
+
+  el("text", { x: LV.x0, y: 18, class: "strong" }, svg).textContent = "Energy";
+  el("text", { x: LV.rowX, y: 18, class: "strong" }, svg).textContent = "Fraction of copies in each level";
+
+  // ancilla glyph (copy #1)
+  const ax = 18, ay0 = 175, ay1 = 235;
+  const g = el("g", {}, svg);
+  el("rect", { x: ax - 8, y: ay0 - 26, width: 52, height: ay1 - ay0 + 50, rx: 7, fill: "none", stroke: "var(--rule)" }, g);
+  el("line", { x1: ax, x2: ax + 36, y1: ay0, y2: ay0, stroke: "var(--ink-2)", "stroke-width": 2 }, g);
+  el("line", { x1: ax, x2: ax + 36, y1: ay1, y2: ay1, stroke: "var(--ink-2)", "stroke-width": 2 }, g);
+  el("text", { x: ax + 40, y: ay0 + 4, "font-size": 11 }, g).textContent = "1";
+  el("text", { x: ax + 40, y: ay1 + 4, "font-size": 11 }, g).textContent = "0";
+  el("text", { x: ax + 18, y: ay0 - 34, "text-anchor": "middle" }, g).textContent = "ancilla";
+  levelEls.anc = el("circle", { cx: ax + 18, cy: ay1, r: 6, fill: "var(--ink)" }, g);
+  levelEls.ancY = [ay1, ay0];
+  levelEls.ancLabel = el("text", { x: ax + 18, y: ay1 + 42, "text-anchor": "middle", "font-size": 11 }, g);
+
+  // plates, energy labels, leaders, bar rows
+  S.E.forEach((e, i) => {
+    const y = eY(e), ry = rowY(i, n);
+    el("line", { x1: LV.x1 + 4, x2: LV.rowX - 8, y1: y, y2: ry, stroke: "var(--rule)", "stroke-width": 1 }, svg);
+    el("line", { x1: LV.x0, x2: LV.x1, y1: y, y2: y, stroke: "var(--plate)", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+    el("text", { x: LV.x0 + 2, y: y - 7, "font-size": 11 }, svg).textContent = e.toFixed(2);
+    el("text", { x: LV.rowX, y: ry + 4 }, svg).textContent = `E = ${e.toFixed(2)}`;
+    const row = [];
+    [["--s1", 0], ["--s2", 1], ["--s3", 2]].forEach(([v, k]) => {
+      row.push(el("rect", { x: LV.barX, y: ry - 1.5 * barH - 2 + k * (barH + 2), height: barH, width: 0, rx: 2, fill: `var(${v})` }, svg));
+    });
+    levelEls.bars.push(row);
+    // hover target for the whole row
+    const hit = el("rect", { x: LV.rowX - 4, y: ry - rowH / 2, width: 560 - LV.rowX, height: rowH, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", (ev) => showTip(ev, levelTip(i)));
+    hit.addEventListener("pointerleave", hideTip);
+  });
+  // bar scale ticks
+  [0, 0.5, 1].forEach((v) => {
+    const x = LV.barX + v * LV.barW;
+    el("line", { x1: x, x2: x, y1: LV.bottom + 8, y2: LV.bottom + 13, stroke: "var(--ink-3)" }, svg);
+    el("text", { x, y: LV.bottom + 27, "text-anchor": "middle", "font-size": 11 }, svg).textContent = v;
+  });
+
+  levelEls.arrow = el("path", { fill: "none", stroke: "var(--ink)", "stroke-width": 2, opacity: 0 }, svg);
+  levelEls.xfer = el("circle", { r: 4.5, fill: "var(--plate)", opacity: 0 }, svg);
+  const lo = S.E.indexOf(Math.max(...S.E));
+  levelEls.walker = el("circle", { cx: (LV.x0 + LV.x1) / 2, cy: eY(S.E[lo]), r: 7, fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+
+  // predicted + Gibbs bars are static for a setting
+  S.E.forEach((_, i) => {
+    levelEls.bars[i][1].setAttribute("width", Math.max(0, A.pi[i] * LV.barW));
+    levelEls.bars[i][2].setAttribute("width", Math.max(0, A.target[i] * LV.barW));
+  });
+}
+
+function levelTip(i) {
+  const h = histogram();
+  return `<b>Level at E = ${S.E[i].toFixed(2)}</b><br>
+    <span class="k">Copies right now</span> ${fmt(h[i])}<br>
+    <span class="k">Predicted fixed point</span> ${fmt(A.pi[i])}<br>
+    <span class="k">Gibbs state</span> ${fmt(A.target[i])}`;
+}
+
+function drawLevelsDynamic() {
+  const h = histogram();
+  S.E.forEach((_, i) => levelEls.bars[i][0].setAttribute("width", Math.max(0, h[i] * LV.barW)));
+  const cx = (LV.x0 + LV.x1) / 2;
+  levelEls.walker.setAttribute("cy", eY(S.E[ens.pos[0]]));
+  // ancilla shows its starting state for the latest round
+  const anc = ens.jump && ens.jump.round === ens.round ? 1 - ens.a : ens.a;
+  levelEls.anc.setAttribute("cy", levelEls.ancY[anc]);
+  levelEls.ancLabel.textContent = ens.round ? `ω = ${ens.w.toFixed(2)}` : "";
+
+  const j = ens.jump;
+  const age = j ? performance.now() - j.t : Infinity;
+  if (j && age < 1400) {
+    const y0 = eY(S.E[j.from]), y1 = eY(S.E[j.to]);
+    const bend = cx + 46;
+    levelEls.arrow.setAttribute("d", `M${cx + 10},${y0} Q${bend},${(y0 + y1) / 2} ${cx + 10},${y1}`);
+    levelEls.arrow.setAttribute("stroke-dasharray", S.E[j.to] < S.E[j.from] ? "none" : "5 4");
+    levelEls.arrow.setAttribute("opacity", reduceMotion ? 0.9 : Math.max(0, 1 - age / 1400));
+    if (!reduceMotion && age < 600) {
+      // energy travelling between the system and the ancilla
+      const t = age / 600, cooling = S.E[j.to] < S.E[j.from];
+      const [sx, sy] = [cx, y0], [tx, ty] = [36, levelEls.ancY[cooling ? 1 : 0]];
+      const [x, y] = cooling ? [sx + (tx - sx) * t, sy + (ty - sy) * t] : [tx + (sx - tx) * t, ty + (sy - ty) * t];
+      levelEls.xfer.setAttribute("cx", x); levelEls.xfer.setAttribute("cy", y); levelEls.xfer.setAttribute("opacity", 1);
+    } else levelEls.xfer.setAttribute("opacity", 0);
+  } else {
+    levelEls.arrow.setAttribute("opacity", 0);
+    levelEls.xfer.setAttribute("opacity", 0);
+  }
+  updateTable(h);
+}
+
+function updateTable(h) {
+  const rows = S.E.map((e, i) => [e, h[i], A.pi[i], A.target[i]]).sort((a, b) => b[0] - a[0]);
+  $("levelsTable").innerHTML =
+    "<tr><th>Energy</th><th>Copies now</th><th>Predicted fixed point</th><th>Gibbs state</th></tr>" +
+    rows.map((r) => `<tr><td>${r[0].toFixed(2)}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td></tr>`).join("");
+}
+
+/* ---------------- drawing: filter ---------------- */
+const FI = { l: 40, r: 544, t: 22, b: 176 };
+let filterEls = null;
+
+function gaps() {
+  const out = [];
+  for (let i = 0; i < S.E.length; i++)
+    for (let j = i + 1; j < S.E.length; j++) out.push({ d: Math.abs(S.E[j] - S.E[i]), i, j });
+  return out;
+}
+function filterXmax() {
+  const g = Math.max(...gaps().map((x) => x.d));
+  return Math.max(S.mode === "fixed" ? S.omegaFixed : S.omegaMax, g) * 1.08 + 0.1;
+}
+const fx = (x) => FI.l + (x / filterXmax()) * (FI.r - FI.l);
+const fy = (v) => FI.b - v * (FI.b - FI.t);
+
+function drawFilterStatic() {
+  const svg = $("filterSvg");
+  svg.replaceChildren();
+  filterEls = { stems: [] };
+  const xm = filterXmax();
+  el("line", { x1: FI.l, x2: FI.r, y1: FI.b, y2: FI.b, stroke: "var(--ink-3)" }, svg);
+  const step = xm > 2.5 ? 0.5 : 0.25;
+  for (let v = 0; v <= xm + 1e-9; v += step) {
+    el("line", { x1: fx(v), x2: fx(v), y1: FI.b, y2: FI.b + 5, stroke: "var(--ink-3)" }, svg);
+    el("text", { x: fx(v), y: FI.b + 18, "text-anchor": "middle", "font-size": 11 }, svg).textContent = +v.toFixed(2);
+  }
+  el("text", { x: FI.r, y: FI.b + 38, "text-anchor": "end" }, svg).textContent = "energy";
+
+  // where w is drawn from
+  if (S.mode === "uniform") {
+    el("rect", { x: fx(0), y: FI.b + 24, width: fx(S.omegaMax) - fx(0), height: 6, rx: 3, fill: "var(--plate-soft)" }, svg);
+    el("text", { x: fx(0), y: FI.b + 46, "font-size": 11 }, svg).textContent = "ω is drawn uniformly from this range";
+  } else {
+    el("text", { x: fx(0), y: FI.b + 46, "font-size": 11 }, svg).textContent = "ω is the same every round";
+  }
+
+  filterEls.window = el("path", { fill: "var(--s1)", "fill-opacity": 0.12, stroke: "var(--s1)", "stroke-width": 2 }, svg);
+  filterEls.wLine = el("line", { y1: FI.t - 4, y2: FI.b, stroke: "var(--s1)", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+  filterEls.wText = el("text", { y: FI.t - 8, "text-anchor": "middle", class: "strong" }, svg);
+
+  gaps().forEach((g) => {
+    const stem = el("line", { x1: fx(g.d), x2: fx(g.d), y1: FI.b, y2: FI.b, stroke: "var(--ink)", "stroke-width": 2 }, svg);
+    const dot = el("circle", { cx: fx(g.d), cy: FI.b, r: 4, fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    const hit = el("rect", { x: fx(g.d) - 8, y: FI.t, width: 16, height: FI.b - FI.t, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", (ev) => showTip(ev, gapTip(g)));
+    hit.addEventListener("pointerleave", hideTip);
+    filterEls.stems.push({ g, stem, dot });
+  });
+}
+
+function currentOmega() {
+  if (S.mode === "fixed") return S.omegaFixed;
+  return ens.round ? ens.w : S.omegaMax / 2;
+}
+function gapTip(g) {
+  const w = currentOmega(), resp = Math.exp(-2 * S.sigma ** 2 * (g.d - w) ** 2);
+  return `<b>Gap ${g.d.toFixed(2)}</b> between E = ${S.E[g.i].toFixed(2)} and ${S.E[g.j].toFixed(2)}<br>
+    <span class="k">Driven by this round's pulse at</span> ${(resp * 100).toFixed(resp < 0.01 ? 2 : 0)}% of full strength`;
+}
+
+function drawFilterDynamic() {
+  const w = currentOmega(), xm = filterXmax(), s2 = 2 * S.sigma ** 2;
+  let d = `M${fx(0)},${FI.b}`;
+  for (let k = 0; k <= 240; k++) {
+    const x = (k / 240) * xm;
+    d += ` L${fx(x).toFixed(1)},${fy(Math.exp(-s2 * (x - w) ** 2)).toFixed(1)}`;
+  }
+  filterEls.window.setAttribute("d", d + ` L${fx(xm)},${FI.b} Z`);
+  filterEls.wLine.setAttribute("x1", fx(w)); filterEls.wLine.setAttribute("x2", fx(w));
+  filterEls.wText.setAttribute("x", Math.min(FI.r - 40, Math.max(FI.l + 40, fx(w))));
+  filterEls.wText.textContent = S.mode === "fixed" ? `ω = ${w.toFixed(2)}` : ens.round ? `ω = ${w.toFixed(2)} this round` : "ω changes every round";
+  for (const s of filterEls.stems) {
+    const v = Math.exp(-s2 * (s.g.d - w) ** 2), y = fy(Math.max(v, 0.04));
+    s.stem.setAttribute("y2", y); s.dot.setAttribute("cy", y);
+    s.stem.setAttribute("stroke", v > 0.05 ? "var(--ink)" : "var(--ink-3)");
+    s.dot.setAttribute("fill", v > 0.05 ? "var(--ink)" : "var(--ink-3)");
+  }
+}
+
+/* ---------------- drawing: pulse ---------------- */
+function drawPulse() {
+  const svg = $("pulseSvg");
+  svg.replaceChildren();
+  const L = 40, R = 544, T = 14, B = 100, TMAX = 42;
+  const px = (t) => L + ((t + TMAX) / (2 * TMAX)) * (R - L);
+  const Tcut = 5 * S.sigma;
+  el("line", { x1: L, x2: R, y1: B, y2: B, stroke: "var(--ink-3)" }, svg);
+  for (let t = -40; t <= 40; t += 10) {
+    el("line", { x1: px(t), x2: px(t), y1: B, y2: B + 5, stroke: "var(--ink-3)" }, svg);
+    el("text", { x: px(t), y: B + 18, "text-anchor": "middle", "font-size": 11 }, svg).textContent = t;
+  }
+  el("text", { x: R, y: B + 36, "text-anchor": "end" }, svg).textContent = "time";
+  let d = `M${px(-Tcut)},${B}`;
+  for (let k = 0; k <= 200; k++) {
+    const t = -Tcut + (k / 200) * 2 * Tcut;
+    d += ` L${px(t).toFixed(1)},${(B - Math.exp(-(t * t) / (4 * S.sigma ** 2)) * (B - T)).toFixed(1)}`;
+  }
+  el("path", { d: d + ` L${px(Tcut)},${B} Z`, fill: "var(--plate-soft)", stroke: "var(--plate)", "stroke-width": 2 }, svg);
+  el("text", { x: px(0), y: T - 2, "text-anchor": "middle", class: "strong" }, svg).textContent = "coupling switched on";
+  $("pulseNote").textContent =
+    `This pulse lasts about ${(2 * Tcut).toFixed(0)} time units (cut off at ±5σ), so it resolves energy differences of about 1/σ = ${(1 / S.sigma).toFixed(2)}. ` +
+    `A longer pulse means a sharper energy filter, but each round takes longer.`;
+}
+
+/* ---------------- drawing: relaxation ---------------- */
+const RX = { l: 64, r: 1080, t: 14, b: 206, ymin: -4, ymax: 0 };
+let relaxEls = null;
+const rx = (r) => RX.l + (r / nMax) * (RX.r - RX.l);
+const ry = (v) => {
+  const lv = Math.log10(Math.max(v, 1e-4));
+  return RX.b - ((lv - RX.ymin) / (RX.ymax - RX.ymin)) * (RX.b - RX.t);
+};
+
+function drawRelaxStatic() {
+  const svg = $("relaxSvg");
+  svg.replaceChildren();
+  relaxEls = {};
+  for (let p = RX.ymin; p <= RX.ymax; p++) {
+    el("line", { x1: RX.l, x2: RX.r, y1: ry(10 ** p), y2: ry(10 ** p), stroke: "var(--rule)" }, svg);
+    el("text", { x: RX.l - 8, y: ry(10 ** p) + 4, "text-anchor": "end", "font-size": 11 }, svg).textContent = p === 0 ? "1" : `10${sup(p)}`;
+  }
+  el("text", { x: 14, y: RX.t + 4, "font-size": 11, transform: `rotate(-90 14 ${RX.t + 4})`, "text-anchor": "end" }, svg).textContent = "trace distance";
+  const ticks = niceTicks(nMax, 6);
+  ticks.forEach((r) => {
+    el("line", { x1: rx(r), x2: rx(r), y1: RX.b, y2: RX.b + 5, stroke: "var(--ink-3)" }, svg);
+    el("text", { x: rx(r), y: RX.b + 19, "text-anchor": "middle", "font-size": 11 }, svg).textContent = r.toLocaleString("en-US");
+  });
+  el("text", { x: RX.r, y: RX.b + 38, "text-anchor": "end" }, svg).textContent = "round";
+
+  // fixed-point error floor
+  if (A.fixedPointError > 1e-4) {
+    el("line", { x1: RX.l, x2: RX.r, y1: ry(A.fixedPointError), y2: ry(A.fixedPointError), stroke: "var(--ink-3)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg);
+  }
+  let d = "";
+  curve.rounds.forEach((r, k) => { d += `${k ? "L" : "M"}${rx(r).toFixed(1)},${ry(curve.dist[k]).toFixed(1)} `; });
+  el("path", { d, fill: "none", stroke: "var(--s2)", "stroke-width": 2 }, svg);
+  relaxEls.dots = el("g", {}, svg);
+  relaxEls.cross = el("line", { y1: RX.t, y2: RX.b, stroke: "var(--ink-3)", opacity: 0 }, svg);
+  const hit = el("rect", { x: RX.l, y: RX.t, width: RX.r - RX.l, height: RX.b - RX.t, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", relaxHover);
+  hit.addEventListener("pointerleave", () => { relaxEls.cross.setAttribute("opacity", 0); hideTip(); });
+}
+function sup(p) { return String(p).replace("-", "⁻").replace(/\d/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]); }
+function niceTicks(max, n) {
+  const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  const out = [];
+  for (let v = 0; v <= max + 1e-9; v += step) out.push(Math.round(v));
+  return out;
+}
+
+let drawnDots = 0;
+function drawRelaxDynamic() {
+  if (ens.pts.length < drawnDots) { relaxEls.dots.replaceChildren(); drawnDots = 0; }
+  // thin the dots so the chart stays readable
+  const minDx = 6;
+  let lastX = drawnDots ? +relaxEls.dots.lastChild?.getAttribute("cx") || -1e9 : -1e9;
+  for (let k = drawnDots; k < ens.pts.length; k++) {
+    const [r, v] = ens.pts[k];
+    if (r > nMax) break;
+    const x = rx(r);
+    if (x - lastX < minDx && k !== 0) continue;
+    el("circle", { cx: x, cy: ry(v), r: 3.5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 1 }, relaxEls.dots);
+    lastX = x;
+  }
+  drawnDots = ens.pts.length;
+}
+function relaxHover(ev) {
+  const svg = $("relaxSvg"), pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const r = Math.max(0, Math.min(nMax, ((p.x - RX.l) / (RX.r - RX.l)) * nMax));
+  let k = 0;
+  while (k < curve.rounds.length - 1 && curve.rounds[k + 1] <= r) k++;
+  let best = null;
+  for (const q of ens.pts) if (!best || Math.abs(q[0] - r) < Math.abs(best[0] - r)) best = q;
+  relaxEls.cross.setAttribute("x1", rx(curve.rounds[k])); relaxEls.cross.setAttribute("x2", rx(curve.rounds[k]));
+  relaxEls.cross.setAttribute("opacity", 1);
+  showTip(ev, `<b>Round ${curve.rounds[k].toLocaleString("en-US")}</b><br>
+    <span class="k">Predicted distance</span> ${fmt(curve.dist[k], 4)}` +
+    (best && ens.round ? `<br><span class="k">Copies at round ${best[0].toLocaleString("en-US")}</span> ${fmt(best[1], 4)}` : ""));
+}
+
+/* ---------------- tooltip ---------------- */
+const tip = $("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+}
+function hideTip() { tip.style.display = "none"; }
+
+/* ---------------- orchestration ---------------- */
+function drawStatic() { drawLevelsStatic(); drawFilterStatic(); drawPulse(); drawRelaxStatic(); drawnDots = 0; }
+function drawDynamic() {
+  drawLevelsDynamic(); drawFilterDynamic(); drawRelaxDynamic();
+  $("rRounds").textContent = ens.round.toLocaleString("en-US");
+  $("rJumps").textContent = `${ens.cool.toLocaleString("en-US")} / ${ens.heat.toLocaleString("en-US")}`;
+}
+// keep the arrow fading even while paused
+(function fade() {
+  if (!S.running && ens.jump && performance.now() - ens.jump.t < 1500) drawLevelsDynamic();
+  requestAnimationFrame(fade);
+})();
+
+syncOmegaSlider();
+readControls();
+recompute();
+// ?run starts the simulation on load; ?preset=uneven etc. picks a system
+const qs = new URLSearchParams(location.search);
+if (qs.get("preset") in PRESETS) { $("preset").value = qs.get("preset"); onSettingsChange(); }
+if (qs.has("run")) setTimeout(() => $("run").click(), 50);
+</script>
+</body>
+</html>
