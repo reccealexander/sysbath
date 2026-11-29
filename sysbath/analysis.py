@@ -78,3 +78,51 @@ def mixing_rounds(S: np.ndarray, rho_fix: np.ndarray, starts: dict[str, np.ndarr
             m += 2**k
             cur = trial
     return float(m + 1)
+
+
+def mixing_rounds_many(S: np.ndarray, rho_fix: np.ndarray, starts: dict[str, np.ndarray],
+                       eps_list: list[float], max_doublings: int = 26) -> dict[float, float]:
+    """mixing_rounds for several tolerances, sharing the powers S^(2^k)."""
+    d = rho_fix.shape[0]
+    vecs = np.stack([r.reshape(-1) for r in starts.values()], axis=1)
+
+    def worst(v):
+        return max(trace_distance(v[:, k].reshape(d, d), rho_fix) for k in range(v.shape[1]))
+
+    powers = [S]
+    for _ in range(max_doublings):
+        powers.append(powers[-1] @ powers[-1])
+    out = {}
+    for eps in eps_list:
+        if worst(vecs) <= eps:
+            out[eps] = 0.0
+            continue
+        if worst(powers[-1] @ vecs) > eps:
+            out[eps] = float("inf")
+            continue
+        m, cur = 0, vecs
+        for k in range(max_doublings, -1, -1):
+            trial = powers[k] @ cur
+            if worst(trial) > eps:
+                m += 2**k
+                cur = trial
+        out[eps] = float(m + 1)
+    return out
+
+
+def generator_gap(L: np.ndarray) -> float:
+    """Smallest nonzero decay rate -Re(lambda) of a Lindbladian (relaxation rate of the slowest mode)."""
+    re = np.sort(-np.real(np.linalg.eigvals(L)))
+    return float(re[1])
+
+
+def generator_fixed_point(L: np.ndarray) -> np.ndarray:
+    """Null vector of L with unit trace."""
+    D = L.shape[0]
+    d = int(round(np.sqrt(D)))
+    M = L.copy()
+    M[0, :] = np.eye(d).reshape(-1)
+    b = np.zeros(D, dtype=complex)
+    b[0] = 1.0
+    rho = np.linalg.lstsq(M, b, rcond=None)[0].reshape(d, d)
+    return 0.5 * (rho + rho.conj().T)

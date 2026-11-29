@@ -1,7 +1,7 @@
 """Step 3: mixing and fixed-point accuracy versus filter width sigma.
 
 Run from the repo root:
-    python3 -m scripts.step3_scan main        # N = 2..5, both models, all omega modes  (~minutes)
+    python3 -m scripts.step3_scan main        # N = 2..5, both models, all omega modes
     python3 -m scripts.step3_scan n6          # N = 6 subset (slower: dense eigenvalues)
     python3 -m scripts.step3_scan safeguard   # exact engine at N = 3 vs fast engine
 

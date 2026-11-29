@@ -8,7 +8,7 @@ Each round maps a pure system state to a pure state (Ding, Zhan, Preskill & Lin,
      (for Hermitian A the coupling A⊗B + A^†⊗B^† is A ⊗ X_E);
   3. measure the ancilla in {|0>, |1>} and keep the normalised branch.
 Averaged over trajectories this reproduces the exact one-round channel. Memory is 2^(N+1) per
-trajectory, so N ~ 12 is reachable on a laptop.
+trajectory (versus 4^N for a density matrix), so larger N is reachable.
 
 The system Hamiltonian is the mixed-field Ising family H = J Σ Z Z + g Σ X + h Σ Z, applied with a
 second-order Trotter step exp(-i D tau/2) exp(-i g Σ X tau) exp(-i D tau/2), D = diagonal part.

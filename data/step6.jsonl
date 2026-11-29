@@ -1,0 +1,220 @@
+{"N": 2, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter", "t_rel": 2.553831107423797, "unique_fixed_point": true, "fixed_point_error": 0.03178405285761169}
+{"N": 2, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 7.833245067246175, "unique_fixed_point": true, "fixed_point_error": 0.03178405285761221}
+{"N": 2, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.6919874874977303, "unique_fixed_point": true, "fixed_point_error": 0.06115275426846063}
+{"N": 2, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.5680456133416603, "unique_fixed_point": true, "fixed_point_error": 0.05479368534364733}
+{"N": 2, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 12.060698946302798, "unique_fixed_point": true, "fixed_point_error": 0.18421478542538883}
+{"N": 2, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter", "t_rel": 2.728467422711492, "unique_fixed_point": true, "fixed_point_error": 0.021283947677611013}
+{"N": 2, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter, matched norm", "t_rel": 3.201122859694539, "unique_fixed_point": true, "fixed_point_error": 0.021283947677611187}
+{"N": 2, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.425583477727695, "unique_fixed_point": true, "fixed_point_error": 0.027794935710489382}
+{"N": 2, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.2393643512918766, "unique_fixed_point": true, "fixed_point_error": 0.026485895035818576}
+{"N": 2, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 69.30740224465914, "unique_fixed_point": true, "fixed_point_error": 0.11364668525840474}
+{"N": 2, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter", "t_rel": 6.209444677152633, "unique_fixed_point": true, "fixed_point_error": 0.020576087045730877}
+{"N": 2, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter, matched norm", "t_rel": 4.498331386685796, "unique_fixed_point": true, "fixed_point_error": 0.020576087045730877}
+{"N": 2, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.3441389429101847, "unique_fixed_point": true, "fixed_point_error": 0.015698052317022364}
+{"N": 2, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.1330507101416742, "unique_fixed_point": true, "fixed_point_error": 0.015277729094185174}
+{"N": 2, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 950.7386517395557, "unique_fixed_point": true, "fixed_point_error": 0.09728448945702392}
+{"N": 2, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter", "t_rel": 102.13193179522843, "unique_fixed_point": true, "fixed_point_error": 0.01206402338275699}
+{"N": 2, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 42.92895270599055, "unique_fixed_point": true, "fixed_point_error": 0.012064023382754929}
+{"N": 2, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.3292489293319973, "unique_fixed_point": true, "fixed_point_error": 0.007182728208956468}
+{"N": 2, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.1117222756774083, "unique_fixed_point": true, "fixed_point_error": 0.006996092670024505}
+{"N": 2, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 1756886.203460401, "unique_fixed_point": true, "fixed_point_error": 0.09850310939397491}
+{"N": 2, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter", "t_rel": 3575.369276501296, "unique_fixed_point": true, "fixed_point_error": 0.0054318750349689575}
+{"N": 2, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter, matched norm", "t_rel": 1073.6417146994227, "unique_fixed_point": true, "fixed_point_error": 0.005431875034942962}
+{"N": 2, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.332878065030149, "unique_fixed_point": true, "fixed_point_error": 0.004133904413208135}
+{"N": 2, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.1150401874239617, "unique_fixed_point": true, "fixed_point_error": 0.004002313933227741}
+{"N": 2, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 6476152.817490095, "unique_fixed_point": true, "fixed_point_error": 0.11712440931329905}
+{"N": 2, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter", "t_rel": 84521664.17167325, "unique_fixed_point": true, "fixed_point_error": 0.0041090641472221}
+{"N": 2, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter, matched norm", "t_rel": 16343143.382808855, "unique_fixed_point": true, "fixed_point_error": 0.004109060687744821}
+{"N": 2, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.3346526559804395, "unique_fixed_point": true, "fixed_point_error": 0.0019012566533340258}
+{"N": 2, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.1149731666513056, "unique_fixed_point": true, "fixed_point_error": 0.0018189748353387492}
+{"N": 2, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 7179921.011832672, "unique_fixed_point": true, "fixed_point_error": 0.1255273137366819}
+{"N": 2, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.333190984166673, "unique_fixed_point": true, "fixed_point_error": 0.0010994827252948655}
+{"N": 2, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.111035780834622, "unique_fixed_point": true, "fixed_point_error": 0.0010417829153293093}
+{"N": 2, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 8111550.760511169, "unique_fixed_point": true, "fixed_point_error": 0.12947744742018566}
+{"N": 2, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.3256395306412974, "unique_fixed_point": true, "fixed_point_error": 0.0005083371386671172}
+{"N": 2, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.0978079054162824, "unique_fixed_point": true, "fixed_point_error": 0.00047832957843370436}
+{"N": 2, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 12900509.500245932, "unique_fixed_point": true, "fixed_point_error": 0.12932921738652486}
+{"N": 2, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.494230939481034, "unique_fixed_point": true, "fixed_point_error": 0.00029042833668587034}
+{"N": 2, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.0803651238864997, "unique_fixed_point": true, "fixed_point_error": 0.00027742732854716204}
+{"N": 2, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 27988774.011109374, "unique_fixed_point": true, "fixed_point_error": 0.13874570456915797}
+{"N": 2, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 2, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 2.6506072734457398, "unique_fixed_point": true, "fixed_point_error": 0.00018438640233018252}
+{"N": 2, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 3.060822741644268, "unique_fixed_point": true, "fixed_point_error": 0.00018286301216763665}
+{"N": 2, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 53974718.230181225, "unique_fixed_point": true, "fixed_point_error": 0.1869314942574779}
+{"N": 3, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter", "t_rel": 5.9500325272529535, "unique_fixed_point": true, "fixed_point_error": 0.05030120218195716}
+{"N": 3, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 18.250252653189516, "unique_fixed_point": true, "fixed_point_error": 0.05030120218195672}
+{"N": 3, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.40022387202641, "unique_fixed_point": true, "fixed_point_error": 0.08072693755908637}
+{"N": 3, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 11.35928350973842, "unique_fixed_point": true, "fixed_point_error": 0.06320487846824088}
+{"N": 3, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 44.545354248764895, "unique_fixed_point": true, "fixed_point_error": 0.25105074168433494}
+{"N": 3, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter", "t_rel": 6.421133839046449, "unique_fixed_point": true, "fixed_point_error": 0.0417128262427616}
+{"N": 3, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter, matched norm", "t_rel": 7.53347397378963, "unique_fixed_point": true, "fixed_point_error": 0.041712826242762055}
+{"N": 3, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 4.50385077019359, "unique_fixed_point": true, "fixed_point_error": 0.036603063208031764}
+{"N": 3, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 9.457991198692644, "unique_fixed_point": true, "fixed_point_error": 0.030213037426358835}
+{"N": 3, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 1541.7661227790506, "unique_fixed_point": true, "fixed_point_error": 0.1546336914983777}
+{"N": 3, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter", "t_rel": 11.400117282627106, "unique_fixed_point": true, "fixed_point_error": 0.031826465171425164}
+{"N": 3, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter, matched norm", "t_rel": 8.258629885701012, "unique_fixed_point": true, "fixed_point_error": 0.03182646517142402}
+{"N": 3, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 4.011735107669488, "unique_fixed_point": true, "fixed_point_error": 0.020801163125405028}
+{"N": 3, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 8.35718444570535, "unique_fixed_point": true, "fixed_point_error": 0.01751286163374738}
+{"N": 3, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 274253.2222034943, "unique_fixed_point": true, "fixed_point_error": 0.11803366811112692}
+{"N": 3, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter", "t_rel": 658.7713396795249, "unique_fixed_point": true, "fixed_point_error": 0.014435188781899675}
+{"N": 3, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 276.9003110786776, "unique_fixed_point": true, "fixed_point_error": 0.014435188781927375}
+{"N": 3, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.5972607096425584, "unique_fixed_point": true, "fixed_point_error": 0.009678437726505132}
+{"N": 3, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.338461915017652, "unique_fixed_point": true, "fixed_point_error": 0.00800592402433212}
+{"N": 3, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 6252716.00062536, "unique_fixed_point": true, "fixed_point_error": 0.08809281942892339}
+{"N": 3, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter", "t_rel": 142883.3618145457, "unique_fixed_point": true, "fixed_point_error": 0.00784498217085355}
+{"N": 3, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter, matched norm", "t_rel": 42906.207922440786, "unique_fixed_point": true, "fixed_point_error": 0.007844982169710545}
+{"N": 3, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.518741760435044, "unique_fixed_point": true, "fixed_point_error": 0.005693206117845503}
+{"N": 3, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.089959204895654, "unique_fixed_point": true, "fixed_point_error": 0.004526665430682445}
+{"N": 3, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 10845635.477560023, "unique_fixed_point": true, "fixed_point_error": 0.0723059597455376}
+{"N": 3, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.524889335521298, "unique_fixed_point": true, "fixed_point_error": 0.0027282130501010645}
+{"N": 3, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.0739503204350145, "unique_fixed_point": true, "fixed_point_error": 0.0020197263033122793}
+{"N": 3, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 12447719.196736814, "unique_fixed_point": true, "fixed_point_error": 0.06280518901756804}
+{"N": 3, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.541072997006729, "unique_fixed_point": true, "fixed_point_error": 0.0016280139462511191}
+{"N": 3, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.077181024798175, "unique_fixed_point": true, "fixed_point_error": 0.0011384276837540506}
+{"N": 3, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 19150982.950016588, "unique_fixed_point": true, "fixed_point_error": 0.06039616465538991}
+{"N": 3, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.5744416973130964, "unique_fixed_point": true, "fixed_point_error": 0.0007793929823311776}
+{"N": 3, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.079502754481373, "unique_fixed_point": true, "fixed_point_error": 0.0005067397148608274}
+{"N": 3, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 42240535.27440655, "unique_fixed_point": true, "fixed_point_error": 0.10956653141721882}
+{"N": 3, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.6038595102047526, "unique_fixed_point": true, "fixed_point_error": 0.00044662720577659716}
+{"N": 3, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.080315253716079, "unique_fixed_point": true, "fixed_point_error": 0.0002852077857488517}
+{"N": 3, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 45796488.69341297, "unique_fixed_point": true, "fixed_point_error": 0.11254561924532744}
+{"N": 3, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 3, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.6270228065113828, "unique_fixed_point": true, "fixed_point_error": 0.00027798856482072416}
+{"N": 3, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 7.080691323105769, "unique_fixed_point": true, "fixed_point_error": 0.00018259004039551668}
+{"N": 3, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 38672723.15191159, "unique_fixed_point": true, "fixed_point_error": 0.19757491829693488}
+{"N": 4, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter", "t_rel": 10.78236643399724, "unique_fixed_point": true, "fixed_point_error": 0.05727089726577398}
+{"N": 4, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 33.072241322783064, "unique_fixed_point": true, "fixed_point_error": 0.05727089726577374}
+{"N": 4, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 8.349671906739955, "unique_fixed_point": true, "fixed_point_error": 0.0836981673953226}
+{"N": 4, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 24.3079942717677, "unique_fixed_point": true, "fixed_point_error": 0.06482374394916257}
+{"N": 4, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 71.1867870042956, "unique_fixed_point": true, "fixed_point_error": 0.2849387306504688}
+{"N": 4, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter", "t_rel": 11.072577881468971, "unique_fixed_point": true, "fixed_point_error": 0.03746216515209962}
+{"N": 4, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter, matched norm", "t_rel": 12.990692825239602, "unique_fixed_point": true, "fixed_point_error": 0.03746216515209996}
+{"N": 4, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 6.5286612340928825, "unique_fixed_point": true, "fixed_point_error": 0.03730283081719981}
+{"N": 4, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 19.048591820429802, "unique_fixed_point": true, "fixed_point_error": 0.03087002360210584}
+{"N": 4, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 4302.9083357888685, "unique_fixed_point": true, "fixed_point_error": 0.17553890361935498}
+{"N": 4, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter", "t_rel": 15.305667520586796, "unique_fixed_point": true, "fixed_point_error": 0.025417928919771696}
+{"N": 4, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter, matched norm", "t_rel": 11.08794234939608, "unique_fixed_point": true, "fixed_point_error": 0.02541792891977207}
+{"N": 4, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.399443430050183, "unique_fixed_point": true, "fixed_point_error": 0.020988980345816723}
+{"N": 4, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 15.773232371661635, "unique_fixed_point": true, "fixed_point_error": 0.017815305260658332}
+{"N": 4, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 1507531.1212933506, "unique_fixed_point": true, "fixed_point_error": 0.1092560758615296}
+{"N": 4, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter", "t_rel": 1175.5017721694705, "unique_fixed_point": true, "fixed_point_error": 0.008234271189496113}
+{"N": 4, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 494.0967931993972, "unique_fixed_point": true, "fixed_point_error": 0.008234271189590176}
+{"N": 4, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 4.409395130593341, "unique_fixed_point": true, "fixed_point_error": 0.00938676308134358}
+{"N": 4, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 12.907889186578016, "unique_fixed_point": true, "fixed_point_error": 0.008079920135175377}
+{"N": 4, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 14086039.635486694, "unique_fixed_point": true, "fixed_point_error": 0.05312107735715139}
+{"N": 4, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter", "t_rel": 457224.37262988946, "unique_fixed_point": true, "fixed_point_error": 0.00563092735320994}
+{"N": 4, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter, matched norm", "t_rel": 137299.14911026193, "unique_fixed_point": true, "fixed_point_error": 0.005630927320792561}
+{"N": 4, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 4.137069460316393, "unique_fixed_point": true, "fixed_point_error": 0.005259483595715046}
+{"N": 4, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 12.120747892185994, "unique_fixed_point": true, "fixed_point_error": 0.004581346467188008}
+{"N": 4, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 11034833.055375237, "unique_fixed_point": true, "fixed_point_error": 0.06146056311927012}
+{"N": 4, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 4.015266517780989, "unique_fixed_point": true, "fixed_point_error": 0.002303776387467808}
+{"N": 4, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 11.769838959904714, "unique_fixed_point": true, "fixed_point_error": 0.00205008918278885}
+{"N": 4, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 21919810.832130108, "unique_fixed_point": true, "fixed_point_error": 0.07167015053927213}
+{"N": 4, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.9672948125006613, "unique_fixed_point": true, "fixed_point_error": 0.0013028406918793641}
+{"N": 4, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 11.630852663761631, "unique_fixed_point": true, "fixed_point_error": 0.0011562832970780825}
+{"N": 4, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 27360466.208966658, "unique_fixed_point": true, "fixed_point_error": 0.07559020890315785}
+{"N": 4, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.9313507991599668, "unique_fixed_point": true, "fixed_point_error": 0.0005987780549457131}
+{"N": 4, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 11.525286275483426, "unique_fixed_point": true, "fixed_point_error": 0.0005149086945605424}
+{"N": 4, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 52323798.17211118, "unique_fixed_point": true, "fixed_point_error": 0.07660386253123813}
+{"N": 4, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.9228007215836906, "unique_fixed_point": true, "fixed_point_error": 0.00034681608351152095}
+{"N": 4, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 11.499237267286931, "unique_fixed_point": true, "fixed_point_error": 0.000289842608865278}
+{"N": 4, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 62756625.8498434, "unique_fixed_point": true, "fixed_point_error": 0.07729024537426328}
+{"N": 4, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 4, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 3.9214856026877154, "unique_fixed_point": true, "fixed_point_error": 0.00022694983777990196}
+{"N": 4, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 11.494348161453779, "unique_fixed_point": true, "fixed_point_error": 0.00018556474877713224}
+{"N": 4, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 49189588.44464363, "unique_fixed_point": true, "fixed_point_error": 0.05881958511460053}
+{"N": 5, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter", "t_rel": 15.857956200021682, "unique_fixed_point": true, "fixed_point_error": 0.06740238702169701}
+{"N": 5, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 48.640357155698, "unique_fixed_point": true, "fixed_point_error": 0.06740238702169621}
+{"N": 5, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 11.800723789467561, "unique_fixed_point": true, "fixed_point_error": 0.10308880642619722}
+{"N": 5, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 43.875740018014596, "unique_fixed_point": true, "fixed_point_error": 0.0783653134034493}
+{"N": 5, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 90.52358265803683, "unique_fixed_point": true, "fixed_point_error": 0.32260504900412507}
+{"N": 5, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter", "t_rel": 16.403681594252024, "unique_fixed_point": true, "fixed_point_error": 0.04787856178260319}
+{"N": 5, "beta": 1.0, "sigma": 0.75, "scheme": "Hahn et al. filter, matched norm", "t_rel": 19.245309545359135, "unique_fixed_point": true, "fixed_point_error": 0.04787856178260068}
+{"N": 5, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 9.213997243854486, "unique_fixed_point": true, "fixed_point_error": 0.04675623328711623}
+{"N": 5, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 34.08988694141777, "unique_fixed_point": true, "fixed_point_error": 0.0370154016967407}
+{"N": 5, "beta": 1.0, "sigma": 0.75, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 5720.950958289343, "unique_fixed_point": true, "fixed_point_error": 0.20190433982307232}
+{"N": 5, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter", "t_rel": 18.710759042998525, "unique_fixed_point": true, "fixed_point_error": 0.0333150743932565}
+{"N": 5, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter, matched norm", "t_rel": 13.554705621505223, "unique_fixed_point": true, "fixed_point_error": 0.03331507439325483}
+{"N": 5, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 7.554968283225036, "unique_fixed_point": true, "fixed_point_error": 0.02639246631059413}
+{"N": 5, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 27.752410667761577, "unique_fixed_point": true, "fixed_point_error": 0.0211597240490093}
+{"N": 5, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 2070434.9956271194, "unique_fixed_point": true, "fixed_point_error": 0.14004253352504742}
+{"N": 5, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter", "t_rel": 1503.7081347963324, "unique_fixed_point": true, "fixed_point_error": 0.014534014349557717}
+{"N": 5, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 632.0512524102792, "unique_fixed_point": true, "fixed_point_error": 0.014534014349426019}
+{"N": 5, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 6.070444888396414, "unique_fixed_point": true, "fixed_point_error": 0.011640002594097044}
+{"N": 5, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 21.832413779904037, "unique_fixed_point": true, "fixed_point_error": 0.009478940852010627}
+{"N": 5, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 12403544.547666114, "unique_fixed_point": true, "fixed_point_error": 0.05993481632139356}
+{"N": 5, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter", "t_rel": 611375.9180206972, "unique_fixed_point": true, "fixed_point_error": 0.007717975318337048}
+{"N": 5, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter, matched norm", "t_rel": 183589.06121473486, "unique_fixed_point": true, "fixed_point_error": 0.007717975318538494}
+{"N": 5, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.651840847142289, "unique_fixed_point": true, "fixed_point_error": 0.006455119057674338}
+{"N": 5, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 20.02333529666838, "unique_fixed_point": true, "fixed_point_error": 0.005361798195374088}
+{"N": 5, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 11289994.976307657, "unique_fixed_point": true, "fixed_point_error": 0.02888737587787219}
+{"N": 5, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 3, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.5242138336563595, "unique_fixed_point": true, "fixed_point_error": 0.0028160756124357873}
+{"N": 5, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 19.49945864250179, "unique_fixed_point": true, "fixed_point_error": 0.002395319081505854}
+{"N": 5, "beta": 1.0, "sigma": 3, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 29867627.875896398, "unique_fixed_point": true, "fixed_point_error": 0.04998192659164488}
+{"N": 5, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.518241203855676, "unique_fixed_point": true, "fixed_point_error": 0.0015911328019812673}
+{"N": 5, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 19.495174950310112, "unique_fixed_point": true, "fixed_point_error": 0.0013490940689149789}
+{"N": 5, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 47701776.788128436, "unique_fixed_point": true, "fixed_point_error": 0.0646598632057962}
+{"N": 5, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 6, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.514111533660569, "unique_fixed_point": true, "fixed_point_error": 0.0007216815074380862}
+{"N": 5, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 19.50211519344292, "unique_fixed_point": true, "fixed_point_error": 0.0006001401625375476}
+{"N": 5, "beta": 1.0, "sigma": 6, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 67305990.48599008, "unique_fixed_point": true, "fixed_point_error": 0.07114310368527674}
+{"N": 5, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 8, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.5098812782245705, "unique_fixed_point": true, "fixed_point_error": 0.0004110999813583056}
+{"N": 5, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 19.50488635603722, "unique_fixed_point": true, "fixed_point_error": 0.0003376829758234961}
+{"N": 5, "beta": 1.0, "sigma": 8, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 43624047.726522766, "unique_fixed_point": true, "fixed_point_error": 0.07143630546888843}
+{"N": 5, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 10, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 5, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.505879202132196, "unique_fixed_point": true, "fixed_point_error": 0.00026504797976080154}
+{"N": 5, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 on [0, W]", "t_rel": 19.50636858406335, "unique_fixed_point": true, "fixed_point_error": 0.00021615247627448085}
+{"N": 5, "beta": 1.0, "sigma": 10, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 130797823.76037204, "unique_fixed_point": true, "fixed_point_error": 0.06627835627823031}
+{"N": 6, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter", "t_rel": 21.65919569997293, "unique_fixed_point": true, "fixed_point_error": 0.07370968862546506}
+{"N": 6, "beta": 1.0, "sigma": 0.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 66.43422401118397, "unique_fixed_point": true, "fixed_point_error": 0.07370968862546377}
+{"N": 6, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 15.274291915123818, "unique_fixed_point": true, "fixed_point_error": 0.10834462257835017}
+{"N": 6, "beta": 1.0, "sigma": 0.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 108.56116936387517, "unique_fixed_point": true, "fixed_point_error": 0.3454086704926421}
+{"N": 6, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter", "t_rel": 23.415432485158863, "unique_fixed_point": true, "fixed_point_error": 0.031517732788326834}
+{"N": 6, "beta": 1.0, "sigma": 1, "scheme": "Hahn et al. filter, matched norm", "t_rel": 16.962929916803915, "unique_fixed_point": true, "fixed_point_error": 0.031517732788332045}
+{"N": 6, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 9.27361701361322, "unique_fixed_point": true, "fixed_point_error": 0.02826856390020612}
+{"N": 6, "beta": 1.0, "sigma": 1, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 2389626.7081054826, "unique_fixed_point": true, "fixed_point_error": 0.14053299631923982}
+{"N": 6, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter", "t_rel": 1805.748765560615, "unique_fixed_point": true, "fixed_point_error": 0.01051551372214635}
+{"N": 6, "beta": 1.0, "sigma": 1.5, "scheme": "Hahn et al. filter, matched norm", "t_rel": 759.0075110987397, "unique_fixed_point": true, "fixed_point_error": 0.010515513722384628}
+{"N": 6, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 6.737548554393241, "unique_fixed_point": true, "fixed_point_error": 0.01258422313621854}
+{"N": 6, "beta": 1.0, "sigma": 1.5, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 20375248.304514203, "unique_fixed_point": true, "fixed_point_error": 0.0760846279376124}
+{"N": 6, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter", "t_rel": 736725.0654503898, "unique_fixed_point": true, "fixed_point_error": 0.0060916314834151015}
+{"N": 6, "beta": 1.0, "sigma": 2, "scheme": "Hahn et al. filter, matched norm", "t_rel": 221229.94897999318, "unique_fixed_point": true, "fixed_point_error": 0.006091631396890255}
+{"N": 6, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.8545088154446, "unique_fixed_point": true, "fixed_point_error": 0.007091560866807608}
+{"N": 6, "beta": 1.0, "sigma": 2, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 13065942.010785885, "unique_fixed_point": true, "fixed_point_error": 0.05648097404031274}
+{"N": 6, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 6, "beta": 1.0, "sigma": 4, "scheme": "Hahn et al. filter, matched norm", "t_rel": Infinity, "unique_fixed_point": false, "fixed_point_error": NaN}
+{"N": 6, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 on [0, 4]", "t_rel": 5.746677166121465, "unique_fixed_point": true, "fixed_point_error": 0.0018124248607655977}
+{"N": 6, "beta": 1.0, "sigma": 4, "scheme": "protocol, \u03c9 fixed at 1.0", "t_rel": 54004770.93649985, "unique_fixed_point": true, "fixed_point_error": 0.09555473146137047}

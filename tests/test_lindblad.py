@@ -1,4 +1,4 @@
-"""Step 2, checkpoint 1: fast effective-Lindbladian engine (dissipator only) vs exact engine."""
+"""Fast effective-Lindbladian engine (dissipator only) vs exact engine."""
 
 import numpy as np
 import pytest

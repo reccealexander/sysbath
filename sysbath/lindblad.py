@@ -110,3 +110,38 @@ def channel(H: np.ndarray, ops: list[np.ndarray], p: Params, lamb_shift: bool = 
     S = phase[:, None] * step * phase[None, :]
     W = np.kron(V, V.conj())
     return W @ S @ W.conj().T
+
+
+def kms_filter(x: np.ndarray, sigma: float, beta: float, normalization: str = "hahn") -> np.ndarray:
+    """Fixed-centre Gaussian filter of Hahn, Parameswaran & Placke (arXiv:2505.22816, Eq. 14a/25).
+
+    Their envelope f(t) = sqrt(2/(pi sigma^2)) exp[-(2/sigma^2)(t - i beta/4)^2] has the Fourier
+    transform exp(beta nu/4) exp(-sigma^2 nu^2/8). We write it for an energy change x = E_final - E_initial,
+    so that transitions which lower the energy are favoured:
+        fhat(x) = exp(-beta x/4 - sigma^2 x^2/8),   rate(x)/rate(-x) = exp(-beta x)  (detailed balance).
+    The centre sits at x* = -beta/sigma^2 and the width is ~2/sigma: there is no bath frequency to sweep it.
+
+    normalization="hahn": their convention (peak ~1, independent of sigma).
+    normalization="matched": rescaled so that ∫|fhat|^2 dx = 2 pi, the same total weight as the
+    protocol's unit-norm envelope (Parseval), to rule out a normalisation artefact.
+    """
+    out = np.exp(-beta * x / 4 - sigma**2 * x**2 / 8)
+    if normalization == "matched":
+        out = out * np.sqrt(sigma * np.sqrt(np.pi) * np.exp(-(beta**2) / (4 * sigma**2)))
+    return out
+
+
+def kms_generator(H: np.ndarray, ops: list[np.ndarray], sigma: float, beta: float,
+                  normalization: str = "hahn", basis: str = "computational") -> np.ndarray:
+    """Dissipative part of the Hahn-type Lindbladian: jumps L_a = Σ_ij A_ij fhat(E_i - E_j) |i><j|,
+    averaged over the coupling set (same normalisation over couplings as `generator`)."""
+    d = H.shape[0]
+    E, V = np.linalg.eigh(H)
+    bohr = E[:, None] - E[None, :]
+    phi = kms_filter(bohr, sigma, beta, normalization).reshape(-1)
+    gamma = np.outer(phi, phi).reshape(d, d, d, d)
+    Lsup = _dissipator([V.conj().T @ A @ V for A in ops], gamma) / len(ops)
+    if basis == "eigen":
+        return Lsup
+    W = np.kron(V, V.conj())
+    return W @ Lsup @ W.conj().T

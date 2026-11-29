@@ -110,9 +110,25 @@ def fig_sigma(recs, fname):
     plt.close(fig)
 
 
+def rounds_to_energy(rec, per_site=0.05):
+    """Rounds until the ensemble energy error per site, (E - E0)/N, drops below `per_site`."""
+    dE = (np.array(rec["energy"]) - rec["E0"]) / rec["N"]
+    hit = np.nonzero(dE <= per_site)[0]
+    return rec["rounds"][hit[0]] if hit.size else np.nan
+
+
+def energy_table(traj):
+    print(f"\nEnergy-based measure (trajectories, omega on [0, 4], sigma = 2): rounds until (E - E0)/N <= threshold")
+    print(f"{'N':>3} {'0.1':>7} {'0.05':>7} {'0.02':>7}   per site (0.05)")
+    for rec in sorted([r for r in traj if r["omega_mode"] == "[0, 4]" and r["sigma"] == 2.0], key=lambda r: r["N"]):
+        v = [rounds_to_energy(rec, t) for t in (0.1, 0.05, 0.02)]
+        print(f"{rec['N']:>3} " + " ".join(f"{x:7.0f}" for x in v) + f"   {v[1] / rec['N']:8.1f}")
+
+
 if __name__ == "__main__":
     ref = load("reference")
-    traj = load("uniform4") + load("uniformW")
+    longer = {r["N"]: r for r in load("n10long") + load("n12")}  # longer / larger runs replace shorter ones
+    traj = [r for r in load("uniform4") if r["N"] not in longer] + list(longer.values()) + load("uniformW")
     Path("figures").mkdir(exist_ok=True)
     fig_curves(ref, traj, "figures/step4_curves.png")
     rows = fig_scaling(ref, traj, "figures/step4_scaling.png")
@@ -120,3 +136,4 @@ if __name__ == "__main__":
     print(f"{'omega':>8} {'source':>13} {'N':>3} {'rounds to F>=0.5':>17} {'per site':>9}")
     for mode, source, n, r in rows:
         print(f"{mode:>8} {source:>13} {n:>3} {r:>17.0f} {r / n:>9.1f}")
+    energy_table(traj)

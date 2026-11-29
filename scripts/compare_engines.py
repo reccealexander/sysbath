@@ -1,6 +1,6 @@
-"""Step 2, checkpoint 1: fast (dissipator-only) engine vs exact engine.
+"""Fast (second-order, dissipator-only) engine vs exact engine, side by side.
 
-Run from the repo root:  python3 -m scripts.step2_checkpoint1
+Run from the repo root:  python3 -m scripts.compare_engines
 """
 import numpy as np, time
 from sysbath import toy, models, lindblad, protocol
