@@ -110,6 +110,7 @@ python3 -m scripts.step4_reference         # superoperator reference curves, N =
 python3 -m scripts.step4_scan uniform4
 python3 -m scripts.step4_scan uniformW
 python3 -m scripts.step4_scan sigma
+python3 -m scripts.step4_scan n10long && python3 -m scripts.step4_scan n12
 python3 -m scripts.step4_figures
 ```
 
@@ -126,9 +127,14 @@ Setting: mixed-field Ising, β = ∞, σ = 2, α = 0.2, start |0…0⟩. Rounds 
 | 6 | 525 | 88 | 1,395 | 233 |
 | 8 | 845 | 106 | 3,110 | 389 |
 | 10 | 1,150 | 115 | > 4,000 (F = 0.25 at 4,000) | > 400 |
+| 12 | 1,500 | 125 | — | — |
 
 - One local coupling acts per round, so total rounds carry a factor N; per site, the [0, 4] range grows slowly
   (71 → 115 for N = 4 → 10), while [0, W] grows roughly linearly because W ∝ N dilutes the useful ω window.
+- N = 12 uses 32 trajectories (others 48). A longer N = 10 run reaches its plateau: fidelity 0.944 (N = 8: 0.947),
+  1,970 rounds to fidelity 0.9.
+- Energy-based measure (gentler than global fidelity): rounds until the energy error per site falls below 0.05 are
+  450, 605, 965, 1,340, 1,775 for N = 4–12, i.e. 113, 101, 121, 134, 148 per site.
 - σ-independence persists at N = 8 ([0, 4]): 1,020 / 845 / 770 rounds for σ = 1 / 2 / 4 (σ = 1 is slower only
   because its fixed point has lower fidelity, 0.77).
 

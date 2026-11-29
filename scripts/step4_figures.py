@@ -12,7 +12,7 @@ import numpy as np
 
 from scripts.step3_figures import INK2, SURFACE, plt  # noqa: F401  (shared rcParams)
 
-N_RAMP = {2: "#86b6ef", 3: "#6da7ec", 4: "#5598e7", 5: "#3987e5", 6: "#2a78d6", 8: "#1c5cab", 10: "#0d366b"}
+N_RAMP = {2: "#86b6ef", 3: "#6da7ec", 4: "#5598e7", 5: "#3987e5", 6: "#2a78d6", 8: "#1c5cab", 10: "#104281", 12: "#0d366b"}
 MODE_STYLE = {"[0, W]": dict(marker="o", ls="-"), "[0, 4]": dict(marker="s", ls="--")}
 MODE_LABEL = {"[0, W]": "ω on [0, W] (whole spectrum)", "[0, 4]": "ω on [0, 4]"}
 
@@ -84,7 +84,7 @@ def fig_scaling(ref, traj, fname):
     axs[0].set_title("Total rounds", loc="left", fontsize=11)
     axs[1].set_title("Rounds per site: one coupling acts per round", loc="left", fontsize=11)
     for ax in axs:
-        ax.set_xticks([2, 4, 6, 8, 10])
+        ax.set_xticks([2, 4, 6, 8, 10, 12])
     axs[0].legend(loc="upper left", fontsize=9)
     fig.suptitle("Mixed-field Ising, β = ∞, σ = 2, α = 0.2: how preparation time grows with N", x=0.01, ha="left", fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
